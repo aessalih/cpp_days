@@ -1,0 +1,65 @@
+#ifndef _MUTANTSTACK_HPP_
+# define _MUTANTSTACK_HPP_
+
+# include <iostream>
+# include <stack>
+
+template <typename T, typename container = std::deque<T> >
+class MutantStack: public std::stack<T, container> {
+	public:
+
+		typedef typename std::stack<T, container>::container_type::iterator iterator;
+        typedef typename std::stack<T, container>::container_type::const_iterator const_iterator;
+        typedef typename std::stack<T, container>::container_type::reverse_iterator reverse_iterator;
+        typedef typename std::stack<T, container>::container_type::const_reverse_iterator const_reverse_iterator;
+
+		MutantStack() : std::stack<T, container>() {}
+
+		MutantStack(const MutantStack& obj) : std::stack<T, container>(obj) {}
+
+		MutantStack& operator=(const MutantStack& obj) {
+			if (*this != obj)
+			{
+				std::stack<T>::operator=(obj);
+			}
+			return *this;
+		}
+
+		~MutantStack() {
+
+		}
+
+		iterator  begin() {
+			return this->c.begin();
+		}
+
+		iterator  end() {
+			return this->c.end();
+		}
+
+		const_iterator   begin() const {
+			return this->c.begin();
+		}
+
+		const_iterator	end() const {
+			return this->c.end();
+		}
+
+		reverse_iterator	rbegin() {
+			return this->c.rbegin();
+		}
+
+		reverse_iterator	rend() {
+			return this->c.rend();
+		}
+
+		const_reverse_iterator	rbegin() const {
+			return this->c.rbegin();
+		}
+
+		const_reverse_iterator	rend() const {
+			return this->c.rend();
+		}
+};
+
+#endif
